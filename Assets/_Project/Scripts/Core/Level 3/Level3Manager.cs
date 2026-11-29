@@ -1,3 +1,4 @@
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
@@ -7,6 +8,7 @@ public class Level3Manager : MonoBehaviour
 {
     private enum Phase
     {
+        Tutorial,
         CollectMoney,
         SurviveHazards,
         BossEntrance,
@@ -45,7 +47,7 @@ public class Level3Manager : MonoBehaviour
     private string collectionDialogue =
         "@MalcomXsSirmontGlasses_akaBk Welcome to my orbit." +
         "My egregious wealth and equally sized ego has allowed me to build the real SpaceX!" +
-        "My next goal...UniverseX! Poor BK, bet the UN is giving you pennies!"+
+        "My next goal...UniverseX! Poor BK, bet the UN is giving you pennies!" +
         "Here's some spare change, catch it you can!";
 
     [TextArea(2, 4)]
@@ -80,19 +82,20 @@ public class Level3Manager : MonoBehaviour
     [Header("Boss Transition")]
     public UnityEvent OnBossFightStarted;
 
-    private Phase phase;
+    private Phase phase = Phase.Tutorial;
     private float remainingTime;
     private Coroutine entranceRoutine;
 
     private void Start()
     {
-        phase = Phase.CollectMoney;
+        // Wait for the player to dismiss the tutorial.
+        phase = Phase.Tutorial;
 
         if (hazardSpawner != null)
             hazardSpawner.StopSpawning();
 
         if (moneySpawner != null)
-            moneySpawner.SetSpawning(true);
+            moneySpawner.SetSpawning(false);
 
         if (alonBoss != null)
             alonBoss.gameObject.SetActive(false);
@@ -100,16 +103,38 @@ public class Level3Manager : MonoBehaviour
         if (bossHealthUI != null)
             bossHealthUI.SetActive(false);
 
+        SetPhaseText("");
+        Say("");
+    }
+
+    // Called by the tutorial's Continue button.
+    public void StartLevel()
+    {
+        if (phase != Phase.Tutorial)
+            return;
+
+        Time.timeScale = 1f;
+
+        phase = Phase.CollectMoney;
+
+        if (moneySpawner != null)
+            moneySpawner.SetSpawning(true);
+
         SetPhaseText("COLLECT $1,000 TO CONTINUE!");
         Say(collectionDialogue);
+
+        Debug.Log("Space tutorial completed. Level started!");
     }
 
     private void Update()
     {
-        if (phase == Phase.Defeated)
+        // Do not process gameplay phases during the tutorial.
+        if (phase == Phase.Defeated ||
+            phase == Phase.Tutorial)
             return;
 
-        if (playerHealth != null && playerHealth.currentHP <= 0)
+        if (playerHealth != null &&
+            playerHealth.currentHP <= 0)
         {
             HandlePlayerDeath();
             return;
@@ -117,8 +142,11 @@ public class Level3Manager : MonoBehaviour
 
         if (phase == Phase.CollectMoney)
         {
-            if (moneySpawner != null && moneySpawner.GoalReached)
+            if (moneySpawner != null &&
+                moneySpawner.GoalReached)
+            {
                 BeginHazards();
+            }
         }
         else if (phase == Phase.SurviveHazards)
         {
@@ -170,7 +198,9 @@ public class Level3Manager : MonoBehaviour
         }
 
         Say(entranceDialogue);
-        entranceRoutine = StartCoroutine(PlayBossEntrance());
+
+        entranceRoutine =
+            StartCoroutine(PlayBossEntrance());
     }
 
     private IEnumerator PlayBossEntrance()
@@ -185,6 +215,7 @@ public class Level3Manager : MonoBehaviour
         alonBoss.StopBossFight();
 
         SetBossColliders(false);
+
         chrysalisVisual.SetActive(true);
         alonVisual.SetActive(false);
 
@@ -194,8 +225,11 @@ public class Level3Manager : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            float progress = Mathf.Clamp01(elapsed / flyInDuration);
-            float easedProgress = Mathf.SmoothStep(0f, 1f, progress);
+            float progress =
+                Mathf.Clamp01(elapsed / flyInDuration);
+
+            float easedProgress =
+                Mathf.SmoothStep(0f, 1f, progress);
 
             alonBoss.transform.position =
                 Vector3.Lerp(from, to, easedProgress);
@@ -204,6 +238,7 @@ public class Level3Manager : MonoBehaviour
         }
 
         alonBoss.transform.position = to;
+
         SetPhaseText("THE CHRYSALIS IS OPENING...");
         Say(hatchDialogue);
 
@@ -216,7 +251,8 @@ public class Level3Manager : MonoBehaviour
         {
             elapsed += Time.deltaTime;
 
-            Vector2 offset = Random.insideUnitCircle * shakeAmount;
+            Vector2 offset =
+                Random.insideUnitCircle * shakeAmount;
 
             chrysalisVisual.transform.localPosition =
                 originalLocalPosition +
@@ -225,10 +261,14 @@ public class Level3Manager : MonoBehaviour
             yield return null;
         }
 
-        chrysalisVisual.transform.localPosition = originalLocalPosition;
+        chrysalisVisual.transform.localPosition =
+            originalLocalPosition;
 
         if (chrysalisAnimator == null)
-            chrysalisAnimator = chrysalisVisual.GetComponent<Animator>();
+        {
+            chrysalisAnimator =
+                chrysalisVisual.GetComponent<Animator>();
+        }
 
         if (chrysalisAnimator == null ||
             !chrysalisAnimator.isActiveAndEnabled ||
@@ -244,6 +284,7 @@ public class Level3Manager : MonoBehaviour
         }
 
         chrysalisAnimator.SetTrigger("Hatch");
+
         yield return new WaitForSeconds(hatchDuration);
 
         chrysalisVisual.SetActive(false);
@@ -260,6 +301,7 @@ public class Level3Manager : MonoBehaviour
         Say(fightDialogue);
 
         alonBoss.StartBossFight();
+
         OnBossFightStarted?.Invoke();
 
         entranceRoutine = null;
@@ -294,7 +336,6 @@ public class Level3Manager : MonoBehaviour
         Say(playerDeathDialogue);
     }
 
-    // Public so other scripts or UnityEvents can update Alon's dialogue.
     public void Say(string message)
     {
         if (alonDialogueText != null)

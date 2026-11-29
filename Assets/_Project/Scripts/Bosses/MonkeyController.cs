@@ -5,14 +5,15 @@ public class MonkeyController : MonoBehaviour
 {
     [Header("Phase Settings")]
     public bool canBeGrabbed = false;
-
-    [Header("Phase Settings")]
     public bool canRetreat = true;
 
     [Header("References")]
     public Transform player;
     public GameObject nutPrefab;
     public Transform throwPoint;
+
+    [Header("Animation")]
+    public Animator animator;
 
     [Header("Throwing")]
     public float throwInterval = 2f;
@@ -36,7 +37,15 @@ public class MonkeyController : MonoBehaviour
     {
         throwTimer = throwInterval;
 
-        if (canRetreat && retreatPoints.Length > 0 && retreatPoints[0] != null)
+        // Automatically find the Animator if not assigned.
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (animator != null)
+            animator.SetBool("IsJumping", false);
+
+        if (canRetreat && retreatPoints.Length > 0
+            && retreatPoints[0] != null)
         {
             transform.position = retreatPoints[0].position;
         }
@@ -59,7 +68,8 @@ public class MonkeyController : MonoBehaviour
         );
 
         // Retreat to the next vine.
-        if (canRetreat && distance < retreatDistance && currentPoint < retreatPoints.Length - 1)
+        if (canRetreat && distance < retreatDistance
+            && currentPoint < retreatPoints.Length - 1)
         {
             StartJump();
             return;
@@ -88,6 +98,13 @@ public class MonkeyController : MonoBehaviour
 
         jumpStart = transform.position;
         jumpEnd = retreatPoints[currentPoint + 1].position;
+
+        // Play jumping animation.
+        if (animator != null)
+        {
+            animator.ResetTrigger("Throw");
+            animator.SetBool("IsJumping", true);
+        }
     }
 
     void UpdateJump()
@@ -98,14 +115,12 @@ public class MonkeyController : MonoBehaviour
             jumpTimer / Mathf.Max(jumpDuration, 0.01f)
         );
 
-        // Move horizontally toward the next vine.
         Vector3 position = Vector3.Lerp(
             jumpStart,
             jumpEnd,
             t
         );
 
-        // Add a curved jump arc.
         position.y += Mathf.Sin(t * Mathf.PI) * jumpHeight;
 
         transform.position = position;
@@ -116,6 +131,10 @@ public class MonkeyController : MonoBehaviour
             isJumping = false;
             currentPoint++;
             throwTimer = throwInterval;
+
+            // Return to idle animation.
+            if (animator != null)
+                animator.SetBool("IsJumping", false);
         }
     }
 
@@ -123,6 +142,10 @@ public class MonkeyController : MonoBehaviour
     {
         if (nutPrefab == null || throwPoint == null)
             return;
+
+        // Play throwing animation.
+        if (animator != null)
+            animator.SetTrigger("Throw");
 
         GameObject nut = Instantiate(
             nutPrefab,

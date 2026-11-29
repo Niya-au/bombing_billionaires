@@ -650,6 +650,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1314798208}
+  animator: {fileID: 0}
   throwInterval: 3
   nutSpeed: 12
   attackRange: 10
@@ -3095,6 +3096,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1607999202}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -5511,6 +5513,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 811207715}
+  animator: {fileID: 0}
   throwInterval: 3
   nutSpeed: 12
   attackRange: 10
@@ -6133,6 +6136,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1942505158}
+  animator: {fileID: 0}
   throwInterval: 1
   nutSpeed: 8
   attackRange: 10
@@ -6516,6 +6520,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1086543016}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -6673,6 +6678,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 802100481}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -7921,6 +7927,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 385145596}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -9243,6 +9250,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1710872667}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -15404,6 +15412,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 284866224}
+  animator: {fileID: 0}
   throwInterval: 1
   nutSpeed: 8
   attackRange: 10
@@ -15602,6 +15611,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1363821867}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -17424,6 +17434,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1340312765}
+  - component: {fileID: 1340312766}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -17494,6 +17505,20 @@ Transform:
   - {fileID: 911261751}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1340312766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1340312764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eed64ae2600394816aac12e07380882b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::MoneyBar
+  slider: {fileID: 0}
+  barSpeed: 500
 --- !u!1 &1343384772
 GameObject:
   m_ObjectHideFlags: 0
@@ -18677,6 +18702,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1473950295}
+  animator: {fileID: 0}
   throwInterval: 3
   nutSpeed: 12
   attackRange: 10
@@ -19681,6 +19707,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1676504018}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -21839,6 +21866,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1629870748}
+  animator: {fileID: 0}
   throwInterval: 3
   nutSpeed: 12
   attackRange: 10
@@ -22458,6 +22486,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 473739912}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -23749,6 +23778,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 424692247}
+  animator: {fileID: 0}
   throwInterval: 3
   nutSpeed: 12
   attackRange: 10
@@ -25113,6 +25143,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1543698401}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10
@@ -25800,6 +25831,7 @@ MonoBehaviour:
   player: {fileID: 194416402}
   nutPrefab: {fileID: 618196067148004029, guid: bfb850d2e8c6b1c4eb7a8137ffcaf4cd, type: 3}
   throwPoint: {fileID: 1601152628}
+  animator: {fileID: 0}
   throwInterval: 4
   nutSpeed: 8
   attackRange: 10

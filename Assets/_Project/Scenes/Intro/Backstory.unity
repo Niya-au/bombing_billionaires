@@ -320,16 +320,16 @@ MonoBehaviour:
   scenes:
   - image: {fileID: 6819196156024166037, guid: 37ddec90354501c47b25b03e9eddce22, type: 3}
     narration: The Billionaire problem has gotten too far...but we have a solution.
-    duration: 5
+    duration: 3
   - image: {fileID: -6354128923951529765, guid: bd534bf144bff9b4f99e4611ca7e6d10, type: 3}
     narration: A killer, with only one goal in mind...
-    duration: 5
+    duration: 3
   - image: {fileID: -5043595039459634289, guid: e332516713559814bba54fa199a20427, type: 3}
     narration: 'UN: You have to take down the billionaires'
-    duration: 5
+    duration: 3
   - image: {fileID: 8868237915273463608, guid: 8efb29eaed7326449a86a20f4a0270af, type: 3}
     narration: 'BK: Okay'
-    duration: 5
+    duration: 4
   storyImage: {fileID: 38752435}
   narrationText: {fileID: 1829491368}
   fadeOverlay: {fileID: 1485547247}
