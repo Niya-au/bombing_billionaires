@@ -1628,7 +1628,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::HealthBarUI
   playerHealth: {fileID: 1396211393}
-  fillImage: {fileID: 0}
+  fillImage: {fileID: 879079326}
   smoothSpeed: 5
 --- !u!114 &420241581
 MonoBehaviour:
@@ -5963,7 +5963,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Game.Runtime::BossHealthBarUI
   boss: {fileID: 1794130644}
-  fillImage: {fileID: 0}
+  fillImage: {fileID: 1156396345}
   smoothSpeed: 5
 --- !u!114 &1626246353
 MonoBehaviour:
